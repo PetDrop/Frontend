@@ -74,6 +74,7 @@ export enum ScreenEnum {
   Credits = 9,
   LoadingScreen = 10,
   IOPMeasurement = 11,
+  TonoVet = 12,
 };
 
 export const petImages: { [key: string]: any } = {

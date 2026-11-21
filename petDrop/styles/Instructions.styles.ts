@@ -34,7 +34,8 @@ export const styles = StyleSheet.create({
 		width: '75%',
 		height: '25%',
 		left: '12.5%',
-		top: '2.5%'
+		top: '2.5%',
+		marginBottom: height * 0.05,
 	},
 	administeredButton: {
 		backgroundColor: Color.colorCornflowerblue,

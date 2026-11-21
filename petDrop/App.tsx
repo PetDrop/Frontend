@@ -8,6 +8,7 @@ type RootStackParamList = {
   Reminders: undefined;
   MedicationsArchive: undefined;
   Instructions: { medName: string; pushToken: string; ownerUsername?: string; petName?: string };
+  TonoVet: undefined;
   Sponsors: undefined;
   Credits: undefined;
   LoadingScreen: undefined;
@@ -29,6 +30,7 @@ import NewPet from "./screens/NewPet";
 import Reminders from "./screens/Reminders";
 import Profile from "./screens/Profile";
 import Instructions from "./screens/Instructions";
+import TonoVet from "./screens/TonoVet";
 import Sponsors from "./screens/Sponsors";
 import Credits from "./screens/Credits";
 import IOPMeasurement from "./screens/IOPMeasurement";
@@ -263,6 +265,11 @@ const AppContent = () => {
             <Stack.Screen
               name="Instructions"
               component={Instructions}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="TonoVet"
+              component={TonoVet}
               options={{ headerShown: false }}
             />
             <Stack.Screen

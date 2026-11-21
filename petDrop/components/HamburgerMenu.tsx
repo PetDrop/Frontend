@@ -96,6 +96,7 @@ const HamburgerMenu = ({ navigation }: HambugerMenuProps) => {
     const menuItems = [
         { label: 'Instructions', onPress: () => { navigation.navigate('Instructions') } },
         { label: 'IOP Measurement', onPress: () => { navigation.navigate('IOPMeasurement') } },
+        { label: 'TONOVET', onPress: () => { navigation.navigate('TonoVet') } },
         { label: 'Sponsors', onPress: () => { navigation.navigate('Sponsors') } },
         { label: 'Credits', onPress: () => { navigation.navigate('Credits') } }
     ].map((item, index) => (

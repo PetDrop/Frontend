@@ -1,17 +1,17 @@
-import { Image } from "expo-image";
 import * as React from "react";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import TopBottomBar from "../components/TopBottomBar";
-import { logoImage, ScreenEnum } from "../GlobalStyles";
+import { ScreenEnum } from "../GlobalStyles";
 import styles from "../styles/Instructions.styles";
 import { NavigationProp } from "@react-navigation/native";
 import { useState } from "react";
 import { NOTIFY_MEDICATION_ADMINISTERED, httpRequest } from "../data/endpoints";
-import VideoScreen from "../components/Instructions/VideoScreen";
+import VideoScreen from "../components/VideoScreen";
 import HelpButton from "../components/HelpButton";
 import HelpPopup from "../components/HelpPopup";
 import { helpText } from "../data/helpText";
 import { useAccount } from "../context/AccountContext";
+import Header from "../components/Header";
 
 interface Props {
   navigation: NavigationProp<any>;
@@ -53,8 +53,8 @@ const Instructions = ({ navigation, route }: Props) => {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-        {/* Logo */}
-        <Image source={require("../assets/petdrop_slogan.png")} style={logoImage} />
+        {/* Header */}
+        <Header navigation={navigation} />
 
         {/* Page Title */}
         <Text style={styles.pageTitle}>{`How to Administer\nEye Drops and\nEye Ointments`}</Text>
