@@ -21,14 +21,14 @@ const styles = StyleSheet.create({
     color: Color.colorCornflowerblue,
     textAlign: 'center',
     marginHorizontal: width * 0.05,
-    marginBottom: height * 0.025,
+    marginBottom: height * 0.125,
   },
 
   videoSection: {
     width: '85%',
     alignSelf: 'center',
-    marginTop: height * 0.015,
-    marginBottom: height * 0.025,
+    marginTop: height * -0.1,
+    marginBottom: height * 0.1,
   },
 
   videoTitle: {

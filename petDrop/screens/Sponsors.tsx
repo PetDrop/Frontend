@@ -17,91 +17,9 @@ import { NavigationProp } from '@react-navigation/native';
 import { ScreenEnum } from '../GlobalStyles';
 import { GET_ALL_SPONSORS, httpRequest } from '../data/endpoints';
 import { Sponsor } from '../data/dataTypes';
+import SponsorImage from '../components/Sponsors/SponsorImage';
 
 const { width, height } = Dimensions.get('window');
-
-// Keep logos within the card's image area while preserving their aspect ratio.
-const MAX_IMAGE_WIDTH = width * 0.8 * 0.85;
-const MAX_IMAGE_HEIGHT = height * 0.22;
-
-type SponsorImageProps = {
-    uri: string;
-    onPress?: () => void;
-};
-
-const SponsorImage = ({ uri, onPress }: SponsorImageProps) => {
-    const [imageSize, setImageSize] = useState({
-        width: MAX_IMAGE_WIDTH,
-        height: MAX_IMAGE_WIDTH / 5,
-    });
-
-    useEffect(() => {
-        let isMounted = true;
-
-        Image.getSize(
-            uri,
-            (originalWidth, originalHeight) => {
-                if (
-                    !isMounted ||
-                    originalWidth <= 0 ||
-                    originalHeight <= 0
-                ) {
-                    return;
-                }
-
-                // Scale the image to fit within the maximum bounds while
-                // preserving its actual aspect ratio.
-                const scale = Math.min(
-                    MAX_IMAGE_WIDTH / originalWidth,
-                    MAX_IMAGE_HEIGHT / originalHeight
-                );
-
-                setImageSize({
-                    width: originalWidth * scale,
-                    height: originalHeight * scale,
-                });
-            },
-            (error) => {
-                console.warn(
-                    'Failed to get sponsor image dimensions:',
-                    error
-                );
-            }
-        );
-
-        return () => {
-            isMounted = false;
-        };
-    }, [uri]);
-
-    const image = (
-        <Image
-            source={{ uri }}
-            style={{ width: '100%', height: '100%' }}
-            resizeMode="contain"
-        />
-    );
-
-    // Put the calculated dimensions on the Pressable itself so its hit area
-    // matches the image dimensions rather than the parent card/container.
-    if (onPress) {
-        return (
-            <Pressable
-                style={imageSize}
-                onPress={onPress}
-                accessibilityRole="link"
-            >
-                {image}
-            </Pressable>
-        );
-    }
-
-    return (
-        <View style={imageSize}>
-            {image}
-        </View>
-    );
-};
 
 const Sponsors = ({ navigation }: { navigation: NavigationProp<any> }) => {
     // active pagination dot
